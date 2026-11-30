@@ -4,9 +4,10 @@ export default defineEventHandler(async (event): Promise<InfoResponse> => {
   // if (import.meta.dev) return $fetch<InfoResponse>(`${SITE.url}/api/info`);
   const config = useRuntimeConfig(event);
   const query = getQuery(event);
-  const soloboom = query.soloboom === "true";
-  const puuid = soloboom ? constants.soloboomPuuids[2026] : constants.riotPuuid;
-  const key = soloboom ? "info-soloboom" : `info${query.season ? `-${query.season}` : ""}`;
+  const soloboom = Boolean(query.soloboom);
+  const soloboomYear = Number(query.soloboom);
+  const puuid = soloboom ? constants.soloboomPuuids[soloboomYear as keyof typeof constants.soloboomPuuids] : constants.riotPuuid;
+  const key = soloboom ? `info-soloboom-${soloboomYear}` : `info${query.season ? `-${query.season}` : ""}`;
   const storage = useStorage("cache");
   let [leagueInfo, liveGame, currentSeason] = await Promise.all([
     storage.getItem<UserLeague>(key),

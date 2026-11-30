@@ -10,7 +10,7 @@ const season = params.year ? Number(params.year) - 2010 : undefined;
 const apiPath = Number(params.year) < new Date().getFullYear() ? SITE.url : "";
 
 const { data } = await useFetch(`${apiPath}/api/info`, {
-  query: { season, soloboom: true }
+  query: { season, soloboom: params.year }
 });
 const { data: champions } = await useFetch(`${apiPath}/api/champions`);
 
