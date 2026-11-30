@@ -2,6 +2,8 @@
 import { formatDistanceStrict } from "date-fns";
 import { es } from "date-fns/locale";
 
+const { params } = useRoute("season-year");
+
 const props = defineProps<{
   user?: UserInfo;
   showSoloboom?: boolean;
@@ -81,7 +83,7 @@ const formatReto = (text: string) => {
       </div>
       <NuxtLink to="https://soloboom.net/leaderboard" external target="_blank">
         <div class="rounded aspect-square flex items-center justify-center w-26 h-26 md:w-32 md:h-32">
-          <img src="/images/soloboom2025.webp" class="max-w-full max-h-full object-contain">
+          <img :src="`/images/soloboom${params.year}.webp`" class="max-w-full max-h-full object-contain">
         </div>
       </NuxtLink>
     </template>

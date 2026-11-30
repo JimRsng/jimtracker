@@ -3,10 +3,11 @@ import { LolApi } from "twisted";
 export default defineEventHandler(async (event): Promise<InfoResponse> => {
   const now = Date.now();
   const query = getQuery(event);
-  const soloboom = query.soloboom === "true";
-  const puuid = soloboom ? constants.soloboomPuuids[2026] : constants.riotPuuid;
+  const soloboom = Boolean(query.soloboom);
+  const soloboomYear = Number(query.soloboom);
+  const puuid = soloboom ? constants.soloboomPuuids[soloboomYear as keyof typeof constants.soloboomPuuids] : constants.riotPuuid;
   const storage = useStorage("cache");
-  const key = soloboom ? "info-soloboom" : "info";
+  const key = soloboom ? `info-soloboom-${soloboomYear}` : "info";
   const pollingKey = soloboom ? "soloboomPolling" : "riotPolling";
   const [checkInfo] = await Promise.all([
     storage.getItem<UserInfo>(key)

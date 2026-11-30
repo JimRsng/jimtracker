@@ -2,7 +2,7 @@ import { load } from "cheerio";
 
 export default defineCachedEventHandler(async () => {
   const storage = useStorage("cache");
-  const info = await storage.getItem<UserLeague>("info-soloboom");
+  const info = await storage.getItem<UserLeague>("info-soloboom-2026");
   if (!info) {
     throw createError({ statusCode: 404, statusMessage: "SoloBoom info not found", fatal: true });
   }
