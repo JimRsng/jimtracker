@@ -8,6 +8,6 @@ export default defineTask({
   async run (): Promise<{
     result: UserInfo | null;
   }> {
-    return polling(constants.soloboomPuuids[2025], "info-soloboom");
+    return polling(constants.soloboomPuuids[2026], "info-soloboom");
   }
 });

@@ -5,7 +5,7 @@ export default defineEventHandler(async (event): Promise<InfoResponse> => {
   const config = useRuntimeConfig(event);
   const query = getQuery(event);
   const soloboom = query.soloboom === "true";
-  const puuid = soloboom ? constants.soloboomPuuids[2025] : constants.riotPuuid;
+  const puuid = soloboom ? constants.soloboomPuuids[2026] : constants.riotPuuid;
   const key = soloboom ? "info-soloboom" : `info${query.season ? `-${query.season}` : ""}`;
   const storage = useStorage("cache");
   let [leagueInfo, liveGame, currentSeason] = await Promise.all([

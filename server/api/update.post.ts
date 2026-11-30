@@ -4,7 +4,7 @@ export default defineEventHandler(async (event): Promise<InfoResponse> => {
   const now = Date.now();
   const query = getQuery(event);
   const soloboom = query.soloboom === "true";
-  const puuid = soloboom ? constants.soloboomPuuids[2025] : constants.riotPuuid;
+  const puuid = soloboom ? constants.soloboomPuuids[2026] : constants.riotPuuid;
   const storage = useStorage("cache");
   const key = soloboom ? "info-soloboom" : "info";
   const pollingKey = soloboom ? "soloboomPolling" : "riotPolling";
