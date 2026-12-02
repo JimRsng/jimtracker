@@ -14,8 +14,8 @@ const isLiveKick = computed(() => props?.user?.isLiveKick);
 const isIngame = computed(() => props?.user?.isIngame);
 const gameName = computed(() => props?.user?.gameName);
 const tagLine = computed(() => props?.user?.tagLine);
-const twitch = socials.find(s => s.id === "twitch")!;
-const kick = socials.find(s => s.id === "kick")!;
+const twitch = computed(() => socials.find(s => s.id === "twitch")!);
+const kick = computed(() => socials.find(s => s.id === "kick")!);
 
 const latestHaircut = new Date(2026, 0, 7, 0, 0, 0, 0).getTime();
 
@@ -100,14 +100,14 @@ const formatReto = (text: string) => {
     </div>
   </div>
   <div v-if="!old" class="text-center flex flex-wrap items-center justify-center mt-4 gap-2">
-    <NuxtLink :to="twitch.url" target="_blank" external>
+    <NuxtLink :to="twitch.url" target="_blank">
       <span class="relative text-sm px-3 py-2 rounded font-bold flex items-center justify-center gap-1" :class="isLiveTwitch ? 'text-white' : 'text-black/70'">
         <div class="absolute -z-10 inset-0 rounded shadow-lg" :class="isLiveTwitch ? 'bg-linear-to-r from-purple-600 via-purple-500 to-purple-600 animate-pulse shadow-purple-500/50' : 'bg-purple-100/70'" />
         <Icon name="simple-icons:twitch" size="22" />
         <span>{{ isLiveTwitch ? 'En vivo' : 'Offline' }}</span>
       </span>
     </NuxtLink>
-    <NuxtLink :to="kick.url" target="_blank" external>
+    <NuxtLink :to="kick.url" target="_blank">
       <span class="relative text-sm px-3 py-2 rounded font-bold flex items-center justify-center gap-1" :class="isLiveKick ? 'text-white' : 'text-black/70'">
         <div class="absolute -z-10 inset-0 rounded shadow-lg" :class="isLiveKick ? 'bg-linear-to-r from-green-700 via-green-600 to-green-700 animate-pulse shadow-green-500/50' : 'bg-green-100/70'" />
         <Icon name="simple-icons:kick" size="22" />
