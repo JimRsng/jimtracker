@@ -139,10 +139,11 @@ const formatReto = (text: string) => {
       </template>
     </UPopover>
   </div>
-  <div class="flex items-center justify-center my-4 px-3">
+  <div v-if="!old && !showSoloboom" class="flex items-center justify-center my-4 px-3">
     <img src="/images/divider.png" class="h-4 pointer-events-none select-none">
   </div>
   <UTable
+    v-if="!old && !showSoloboom"
     class="bg-neutral-950/75 border border-slate-400/40 rounded max-w-190 mx-auto **:whitespace-pre-line"
     :data="retosData"
     :columns="retosColumns"
