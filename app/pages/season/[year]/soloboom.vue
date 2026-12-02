@@ -65,7 +65,7 @@ onUnmounted(() => {
 const updateInfo = async () => {
   if (!canUpdate.value) return;
   isUpdating.value = true;
-  const newData = await $fetch("/api/update", { method: "POST", query: { soloboom: true } });
+  const newData = await $fetch("/api/update", { method: "POST", query: { soloboom: params.year } });
   if (newData) data.value = newData;
   now.value = Date.now();
   isUpdating.value = false;
