@@ -1,9 +1,18 @@
 <script setup lang="ts">
+const storage = useStorage("local");
 const showHeader = ref(false);
 const pointerEvents = ref(false);
 
-const toggleSubHeader = () => {
-  showHeader.value = !showHeader.value;
+onMounted(async () => {
+  showHeader.value = (await storage?.get<boolean>("sub-header-visible")) ?? false;
+  pointerEvents.value = showHeader.value;
+});
+
+const toggleSubHeader = async () => {
+  const subHeaderVisible = !showHeader.value;
+  await storage?.set("sub-header-visible", subHeaderVisible);
+  showHeader.value = subHeaderVisible;
+
   if (pointerEvents.value) {
     pointerEvents.value = false;
     return;
