@@ -33,5 +33,6 @@ export default [
   "lucide:copy",
   "lucide:house",
   "lucide:arrow-up-right",
-  "lucide:users"
+  "lucide:users",
+  "ph:arrow-right-bold"
 ];
