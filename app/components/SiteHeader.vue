@@ -49,6 +49,7 @@ const { pages: navPages, bodyPages } = await useNavbar();
         :items="bodyPages.apps?.find(item => item.label === SITE.name)?.children || []"
         variant="link"
         arrow
+        content-orientation="vertical"
       />
 
       <template #title>
