@@ -1,9 +1,17 @@
 <script setup lang="ts">
-const showHeader = ref(false);
+import { useStorage } from "@vueuse/core";
+
+const showHeader = useStorage("sub-header-visible", false, undefined, { initOnMounted: true });
 const pointerEvents = ref(false);
 
+onMounted(() => {
+  pointerEvents.value = showHeader.value;
+});
+
 const toggleSubHeader = () => {
-  showHeader.value = !showHeader.value;
+  const subHeaderVisible = !showHeader.value;
+  showHeader.value = subHeaderVisible;
+
   if (pointerEvents.value) {
     pointerEvents.value = false;
     return;
