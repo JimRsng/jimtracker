@@ -68,7 +68,6 @@
     "twisted": "1.83.0",
     "typescript": "^6.0.3",
     "ufo": "^1.6.4",
-    "unstorage": "1.17.6",
     "vue-chartjs": "^5.3.7",
     "vue-tsc": "^3.4.0",
     "wrangler": "^4.171.0",
