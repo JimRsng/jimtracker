@@ -1,12 +1,12 @@
 import { defineNuxtModule } from "nuxt/kit";
-import Git from "simple-git";
+import { simpleGit } from "simple-git";
 
 export default defineNuxtModule({
   meta: {
     name: "build-info"
   },
   async setup (_options, nuxt) {
-    const git = Git();
+    const git = simpleGit();
     nuxt.options.runtimeConfig.public.buildInfo = {
       commit: await git.revparse(["HEAD"]).catch(() => "unknown"),
       shortCommit: await git.revparse(["--short", "HEAD"]).catch(() => "unknown"),
