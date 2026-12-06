@@ -6,9 +6,11 @@ export default defineCachedEventHandler(async () => {
   if (!info) {
     throw createError({ statusCode: 404, statusMessage: "SoloBoom info not found", fatal: true });
   }
-  const soloboomScrape = await $fetch<string>("https://soloboom.net/leaderboard", {
+
+  const soloboomOverlay = await $fetch<string>("/overlay/soloboom/jimrising", {
+    baseURL: "https://aurea.gg",
     headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
       "sec-fetch-dest": "document",
       "sec-fetch-mode": "navigate",
       "sec-fetch-site": "same-origin"
@@ -16,14 +18,20 @@ export default defineCachedEventHandler(async () => {
     responseType: "text",
     timeout: 10000
   }).catch(() => null);
-  if (!soloboomScrape) {
+
+  if (!soloboomOverlay) {
     throw createError({ statusCode: 503, statusMessage: "SoloBoom leaderboard is currently unavailable", fatal: true });
   }
-  const html = load(soloboomScrape);
-  const row = html(`td:contains(${info.gameName}-#${info.tagLine})`).parent();
-  const soloboomRank = row.find("td").eq(0).text().trim();
+  const $ = load(soloboomOverlay);
+  const placementText = $("span.text-foreground")
+    .map((_, element) => $(element).text().trim())
+    .get()
+    .find(text => /^#\d+$/.test(text));
+  if (!placementText) {
+    throw createError({ statusCode: 404, statusMessage: "Placement not found", fatal: true });
+  }
   return {
-    rank: soloboomRank
+    rank: Number(placementText.slice(1))
   };
 }, {
   maxAge: 5 * 60, // 5 minutes
