@@ -4,7 +4,7 @@ export default defineCachedEventHandler(async () => {
   const storage = useStorage("cache");
   const info = await storage.getItem<UserLeague>("info-soloboom-2026");
   if (!info) {
-    throw createError({ statusCode: 404, statusMessage: "SoloBoom info not found", fatal: true });
+    throw createError({ status: 404, message: "SoloBoom info not found" });
   }
 
   const soloboomOverlay = await $fetch<string>("/overlay/soloboom/jimrising", {
@@ -20,7 +20,7 @@ export default defineCachedEventHandler(async () => {
   }).catch(() => null);
 
   if (!soloboomOverlay) {
-    throw createError({ statusCode: 503, statusMessage: "SoloBoom leaderboard is currently unavailable", fatal: true });
+    throw createError({ status: 503, message: "SoloBoom leaderboard is currently unavailable" });
   }
   const $ = load(soloboomOverlay);
   const placementText = $("span.text-foreground")
@@ -28,7 +28,7 @@ export default defineCachedEventHandler(async () => {
     .get()
     .find(text => /^#\d+$/.test(text));
   if (!placementText) {
-    throw createError({ statusCode: 404, statusMessage: "Placement not found", fatal: true });
+    throw createError({ status: 404, message: "Placement not found" });
   }
   return {
     rank: Number(placementText.slice(1))
