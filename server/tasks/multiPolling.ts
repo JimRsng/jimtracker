@@ -9,9 +9,9 @@ export default defineTask({
     result?: (UserInfo | null)[];
   }> {
     const multiPolling = await Promise.all([
-      polling(constants.riotPuuid, "info"),
+      polling(constants.riotPuuid, "info")
       // polling(constants.soloboomPuuids[2025], "info-soloboom"),
-      polling(constants.soloboomPuuids[2026], "info-soloboom-2026")
+      // polling(constants.soloboomPuuids[2026], "info-soloboom-2026")
     ]);
     return { result: multiPolling.map(item => item.result) };
   }
