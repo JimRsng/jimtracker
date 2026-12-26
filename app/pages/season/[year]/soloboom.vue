@@ -71,9 +71,12 @@ const updateInfo = async () => {
   isUpdating.value = false;
 };
 
+const lastSoloBoomEndDate = new Date(2026, 11, 20);
 const old = computed(() => {
-  const currentYear = new Date().getFullYear();
-  return currentYear > Number(params.year);
+  const currentDate = new Date(now.value);
+  currentDate.setHours(0, 0, 0, 0);
+  const seasonYear = Number(params.year);
+  return currentDate.getFullYear() > seasonYear || (seasonYear === 2026 && currentDate.getTime() > lastSoloBoomEndDate.getTime());
 });
 </script>
 
